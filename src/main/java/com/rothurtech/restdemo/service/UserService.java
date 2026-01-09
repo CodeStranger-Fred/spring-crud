@@ -4,6 +4,7 @@ import com.rothurtech.restdemo.entity.User;
 import com.rothurtech.restdemo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -16,6 +17,7 @@ public class UserService {
         this.repo = repo;
     }
 
+    @Transactional
     public User create(User user) {
         return repo.save(user);
     }
@@ -25,14 +27,20 @@ public class UserService {
     }
 
     public User getById(Long id) {
-        return repo.findById(id).orElseThrow(() -> new RuntimeException("User not found with id" + id));
+        return repo.findById(id).orElse(null);
     }
 
+    @Transactional
     public User update(Long id, User user) {
         User exist = repo.getById(id);
         exist.setName(user.getName());
         exist.setAge(user.getAge());
         exist.setSalary(user.getSalary());
+
+        if (user.getAge() < 0) {
+            throw new RuntimeException("Age cannot be negative");
+        }
+
         return repo.save(exist);
     }
 

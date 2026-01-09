@@ -1,6 +1,7 @@
 package com.rothurtech.restdemo.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -16,6 +17,7 @@ public class User {
     @Column(nullable = false)
     private String name;
 
+    @Min(0)
     @Column(nullable = false)
     private Integer age;
 
